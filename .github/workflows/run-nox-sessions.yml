@@ -14,7 +14,7 @@ jobs:
       session: ${{ steps.set-matrix.outputs.session }}
     steps:
     - uses: actions/checkout@v4
-    - uses: astral-sh/setup-uv@v10
+    - uses: astral-sh/setup-uv@v10.4.2
     - id: set-matrix
       shell: bash
       run: echo "session=$(uv run --only-group nox nox --json -l | jq -c '[.[].session]')" >> "$GITHUB_OUTPUT"
@@ -30,5 +30,5 @@ jobs:
     - uses: actions/checkout@v4
       with:
         fetch-depth: 0
-    - uses: astral-sh/setup-uv@v10
+    - uses: astral-sh/setup-uv@v10.4.2
     - run: uv run --only-group nox nox -s "${{ matrix.session }}"
