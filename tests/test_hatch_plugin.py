@@ -3,6 +3,7 @@ import json
 import sys
 import types
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
@@ -175,13 +176,28 @@ def test_hatch_hooks_registration_and_initialize(tmp_path: Path, monkeypatch):
     hatch_plugin_mod = types.ModuleType("hatchling.plugin")
 
     class _FakeBuildHookInterface:
-        def __init__(self, root: str, target_name: str, config: dict):
+        def __init__(
+            self,
+            root: str,
+            config: dict[str, Any],
+            build_config: Any,
+            metadata: Any,
+            directory: str,
+            target_name: str,
+            app: Any = None,
+        ) -> None:
             self.root = root
-            self.target_name = target_name
             self.config = config
+            self.build_config = build_config
+            self.metadata = metadata
+            self.directory = directory
+            self.target_name = target_name
+            self.app = app
 
-    interface_mod.BuildHookInterface = _FakeBuildHookInterface  # type: ignore[attr-defined]
-    hatch_plugin_mod.hookimpl = lambda fn: fn  # type: ignore[attr-defined]
+    monkeypatch.setattr(
+        interface_mod, "BuildHookInterface", _FakeBuildHookInterface, raising=False
+    )
+    monkeypatch.setattr(hatch_plugin_mod, "hookimpl", lambda fn: fn, raising=False)
 
     monkeypatch.setitem(sys.modules, "hatchling", hatchling_mod)
     monkeypatch.setitem(sys.modules, "hatchling.builders", builders_mod)
@@ -205,12 +221,15 @@ def test_hatch_hooks_registration_and_initialize(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(hatch_hooks, "run_build_hook", _fake_run)
     hook = hook_cls(
         str(tmp_path),
-        "sdist",
         {
             "output": "src/pkg/resources/release_notes.json",
             "rel-notes-dir": "notes",
             "indent": 4,
         },
+        cast(Any, None),
+        cast(Any, None),
+        str(tmp_path),
+        "sdist",
     )
     build_data: dict = {}
     hook.initialize("standard", build_data)
