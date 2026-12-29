@@ -1,5 +1,5 @@
 name: Discover and run nox sessions
-# discover nox jobs and run them, es suggested by nox docu:
+# discover nox jobs and run them, as suggested by nox docs:
 # https://nox.thea.codes/en/stable/cookbook.html#generating-a-matrix-with-github-actions
 
 permissions:
@@ -13,14 +13,11 @@ jobs:
     outputs:
       session: ${{ steps.set-matrix.outputs.session }}
     steps:
-    - uses: actions/checkout@v3
-    - uses: wntrblm/nox@main
-    - id: install-nox-uv
-      shell: bash
-      run: python3 -m pip install nox-uv --user
+    - uses: actions/checkout@v4
+    - uses: astral-sh/setup-uv@v10.4.2
     - id: set-matrix
       shell: bash
-      run: echo session=$(nox --json -l | jq -c '[.[].session]') | tee --append $GITHUB_OUTPUT
+      run: echo "session=$(uv run --only-group nox nox --json -l | jq -c '[.[].session]')" >> "$GITHUB_OUTPUT"
   checks:
     name: Session ${{ matrix.session }}
     needs: [ generate-jobs ]
@@ -30,6 +27,8 @@ jobs:
       matrix:
         session: ${{ fromJson(needs.generate-jobs.outputs.session) }}
     steps:
-    - uses: actions/checkout@v3
-    - uses: wntrblm/nox@main
-    - run: nox -s "${{ matrix.session }}"
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - uses: astral-sh/setup-uv@v10.4.2
+    - run: uv run --only-group nox nox -s "${{ matrix.session }}"

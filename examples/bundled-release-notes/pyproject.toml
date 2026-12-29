@@ -3,7 +3,7 @@ name = "demo-app"
 version = "0.1.0"
 description = "Example package bundling reno-structured-output release notes"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     "pyyaml>=6.0",
 ]
