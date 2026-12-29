@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from nox import Session, options
 from nox_uv import session
 
@@ -14,7 +16,10 @@ def test(s: Session) -> None:
 
 @session(uv_groups=["build"])
 def build(s: Session) -> None:
-    s.run("python", "-m", "build")
+    out_dir = Path(s.create_tmp()) / "dist"
+    s.run("python", "-m", "build", "--outdir", str(out_dir))
+    dist_files = sorted(str(path) for path in out_dir.iterdir())
+    s.run("python", "-m", "twine", "check", "--strict", *dist_files)
 
 
 @session
