@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    Added official compatibility and automated test coverage for Python 3.15.
+upgrade:
+  - |
+    Dropped support for end-of-life Python 3.9 and 3.10 to match upstream
+    ``reno``; ``reno-structured-output`` now requires Python ``>=3.11``.
