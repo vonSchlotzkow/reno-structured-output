@@ -1,16 +1,44 @@
 [project]
 name = "reno-structured-output"
 dynamic = ["version"]
-description = "Add your description here"
-readme = "README.md"
+description = "Extract OpenStack reno release notes as structured JSON and bundle them into Python packages."
+readme = { file = "README.md", content-type = "text/markdown" }
 authors = [
     { name = "Jan Scholz", email = "jan.scholz@gmail.com" }
 ]
 requires-python = ">=3.9"
+keywords = [
+    "reno",
+    "release-notes",
+    "changelog",
+    "json",
+    "hatch",
+    "hatchling",
+    "packaging",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Documentation",
+    "Typing :: Typed",
+]
 dependencies = [
     "pyyaml>=6.0.2",
     "reno>=4.0.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/vonSchlotzkow/reno-structured-output"
+Repository = "https://github.com/vonSchlotzkow/reno-structured-output"
+Issues = "https://github.com/vonSchlotzkow/reno-structured-output/issues"
 [project.optional-dependencies]
 hatch = ["hatchling"]
 
@@ -22,6 +50,7 @@ reno-structured-output = "reno_structured_output.hatch_hooks"
 [dependency-groups]
 build = [
     "build>=1.4.4",
+    "twine>=6.0.0",
 ]
 dev = [
     "nox-uv>=0.7.1",

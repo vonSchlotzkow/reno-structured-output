@@ -1,0 +1,10 @@
+---
+features:
+  - |
+    Documented general-purpose CLI/API usage, backend-agnostic package resource
+    bundling, and Hatch/Hatchling build hook integration in ``README.md`` with
+    complete PyPI package metadata in ``pyproject.toml``.
+  - |
+    Enforced ``twine check --strict`` distribution and README rendering
+    validation in both ``nox -s build`` and the PyPI publishing workflow before
+    uploading artifacts.
