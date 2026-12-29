@@ -1,0 +1,22 @@
+[project]
+name = "demo-app"
+version = "0.1.0"
+description = "Example package bundling reno-structured-output release notes"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+demo-app = "demo_app.cli:main"
+
+[build-system]
+requires = ["hatchling", "reno-structured-output"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.hooks.reno-structured-output]
+output = "src/demo_app/resources/release_notes.json"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/demo_app"]

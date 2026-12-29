@@ -10,3 +10,21 @@ options.default_venv_backend = "uv"
 )
 def test(s: Session) -> None:
     s.run("pytest")
+
+
+@session(uv_groups=["build"])
+def build(s: Session) -> None:
+    s.run("python", "-m", "build")
+
+
+@session
+def example(s: Session) -> None:
+    s.install("build", "hatchling", "pytest", ".")
+    s.run(
+        "pytest",
+        "-o",
+        "addopts=",
+        "-m",
+        "integration",
+        "tests/test_bundled_example.py",
+    )

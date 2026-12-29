@@ -1,0 +1,6 @@
+---
+prelude: >
+  First release of the demo-app example showcasing bundled release notes.
+features:
+  - Bundle structured release notes JSON during package builds.
+  - Display release notes to users via ``demo-app --release-notes`` with no runtime dependency on reno.

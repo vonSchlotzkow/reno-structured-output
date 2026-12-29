@@ -5,7 +5,12 @@ import json
 import logging
 import sys
 
-from reno_structured_output import Config, collect_notes
+from reno_structured_output import (
+    Config,
+    collect_notes,
+    format_release_notes,
+    load_bundled_notes,
+)
 
 parser = argparse.ArgumentParser(
     prog="reno-structured-output",
@@ -26,12 +31,26 @@ parser.add_argument(
 parser.add_argument(
     "-p", "--pretty", action="store_true", help="pretty-print JSON output"
 )
+parser.add_argument(
+    "--release-notes",
+    action="store_true",
+    help="display bundled release notes for reno-structured-output",
+)
 parser.add_argument("-v", "--verbose", action="count", default=0)
 parser.add_argument("-q", "--quieter", action="count", default=0)
 
 
 def main() -> int:
     args = parser.parse_args()
+    if args.release_notes:
+        try:
+            bundled = load_bundled_notes()
+        except FileNotFoundError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(format_release_notes(bundled))
+        return 0
+
     logging.basicConfig(
         level=dict(
             enumerate((logging.ERROR, logging.WARNING, logging.INFO), start=-1)

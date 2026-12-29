@@ -1,0 +1,3 @@
+---
+features:
+  - Use 'reno-structured-output' on itself during packaging to enable showing its own recent changes.

@@ -11,10 +11,20 @@ dependencies = [
     "pyyaml>=6.0.2",
     "reno>=4.0.0",
 ]
+[project.optional-dependencies]
+hatch = ["hatchling"]
+
 [project.scripts]
 reno-structured-output = "reno_structured_output:cli.main"
+
+[project.entry-points.hatch]
+reno-structured-output = "reno_structured_output.hatch_hooks"
 [dependency-groups]
+build = [
+    "build>=1.4.4",
+]
 dev = [
+    "nox-uv>=0.7.1",
     "pytest>=8.3.5",
     "pytest-cov>=6.0.0",
     "pytest-mypy>=0.10.3",
@@ -25,11 +35,16 @@ nox = [
 ]
 
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
+requires = ["hatchling", "hatch-vcs", "pyyaml", "reno"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.hatch.build]
+artifacts = ["src/reno_structured_output/resources/release_notes.json"]
+
+[tool.hatch.build.hooks.custom]
 
 [tool.ruff]
 fix=true
